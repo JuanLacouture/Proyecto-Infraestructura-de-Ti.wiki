@@ -155,13 +155,16 @@ Esta red permite crear subredes internas para diferentes propósitos (LAN, DMZ, 
 
 ---
 
-### 🟢 Servidor 10: DNS / DHCP
+### 🟢 Servidor 10: DNS / DHCP (Servidor dedicado)
+
 - 📛 **Nombre**: SRVDNS001  
 - 📍 **Ubicación**: On-premise  
-- ⚙️ **Tipo**: Máquina virtual  
+- ⚙️ **Tipo**: **Servidor físico dedicado**  
 - 🌐 **IP asignada**: `10.30.0.60`  
 - 📡 **Subred**: `10.30.0.0/24`  
-- 🔢 **Rango IPs**: `10.30.0.1 – 10.30.0.254`  
-- 🧠 **Rol**: Servidor de nombres y asignación de IPs  
-- 📝 **Observación**: Asigna IP automáticamente (DHCP) y resuelve nombres de red (DNS).
+- 🔢 **Rango IPs**: `10.30.0.1 – 10.30.0.254` (254 hosts)  
+- 🧠 **Rol**: Servidor de resolución de nombres (DNS) y asignación de IPs (DHCP)  
+- 📝 **Observación**: Servidor físico dedicado que brinda servicios de red estables y críticos. Se recomienda mantenerlo encendido permanentemente y protegido en sala de servidores.
+
+
 
