@@ -21,3 +21,98 @@ El entregable inicial consiste en:
 
 - Un **diagrama de arquitectura** con todos los servidores, servicios y direcciones IP privadas
 - Una **tabla detallada** de cada componente
+
+
+## 🌐 Elección de la Red IP – Justificación General
+
+Para diseñar una infraestructura capaz de soportar **más de 10.000 usuarios y dispositivos**, se ha elegido una red privada de **clase A**, basada en el siguiente rango:
+
+- **Red base general**: `10.0.0.0/8`
+
+Esta red permite crear subredes internas para diferentes propósitos (LAN, DMZ, administración, servidores, etc.) con suficiente capacidad de crecimiento, manteniendo una **segmentación lógica y segura**. A cada zona se le ha asignado una subred adecuada según la cantidad de equipos estimados.
+
+---
+
+## 🖧 Subredes asignadas
+
+| Zona                    | Subred CIDR     | Rango de IPs                 | Hosts disponibles | Uso principal                            |
+|-------------------------|-----------------|------------------------------|-------------------|------------------------------------------|
+| LAN empleados           | `10.10.0.0/16`  | `10.10.0.1 – 10.10.255.254`  | 65,534            | PCs, impresoras, teléfonos IP, etc.      |
+| Zona DMZ (expuestos)    | `10.20.0.0/24`  | `10.20.0.1 – 10.20.0.254`    | 254               | Web, IVR, Tickets                        |
+| Servidores internos     | `10.30.0.0/24`  | `10.30.0.1 – 10.30.0.254`    | 254               | AD, correo, DB, monitoreo                |
+| Zona de administración  | `10.40.0.0/28`  | `10.40.0.1 – 10.40.0.14`     | 14                | Solo administradores (RDP / SSH)         |
+| Nube (referencia LMS)   | `10.50.0.0/24`  | `10.50.0.1 – 10.50.0.254`    | 254               | LMS (simulado en nube con IP privada)    |
+
+---
+
+## 🧾 Tabla de servidores con direccionamiento completo
+
+### 🟢 Servidor 1: Active Directory
+- 📛 **Nombre**: SRVAD001  
+- 📍 **Ubicación**: On-premise  
+- ⚙️ **Tipo**: Máquina virtual  
+- 🌐 **IP asignada**: `10.30.0.10`  
+- 📡 **Subred**: `10.30.0.0/24`  
+- 🔢 **Rango IPs**: `10.30.0.1 – 10.30.0.254` (254 hosts)  
+- 🧠 **Rol**: Autenticación de usuarios, aplicación de políticas (GPO)  
+- 📝 **Observación**: Controla el acceso a todos los equipos y aplica políticas de seguridad.
+
+---
+
+### 🟢 Servidor 2: Sistema de Tickets
+- 📛 **Nombre**: SRVTCK001  
+- 📍 **Ubicación**: On-premise  
+- ⚙️ **Tipo**: Máquina virtual  
+- 🌐 **IP asignada**: `10.20.0.10`  
+- 📡 **Subred**: `10.20.0.0/24`  
+- 🔢 **Rango IPs**: `10.20.0.1 – 10.20.0.254` (254 hosts)  
+- 🧠 **Rol**: Gestión de tickets de soporte (nivel 1 y 2)  
+- 📝 **Observación**: Accesible desde Internet; los clientes crean y consultan tickets.
+
+---
+
+### 🟢 Servidor 3: IVR (Respuesta de Voz)
+- 📛 **Nombre**: SRVIVR001  
+- 📍 **Ubicación**: On-premise  
+- ⚙️ **Tipo**: Máquina virtual  
+- 🌐 **IP asignada**: `10.20.0.20`  
+- 📡 **Subred**: `10.20.0.0/24`  
+- 🔢 **Rango IPs**: `10.20.0.1 – 10.20.0.254`  
+- 🧠 **Rol**: Redirección de llamadas (ventas, soporte, etc.)  
+- 📝 **Observación**: Atiende llamadas con menú grabado y redireccionamiento automático.
+
+---
+
+### 🟢 Servidor 4: Sitio Web (CMS)
+- 📛 **Nombre**: SRVWEB001  
+- 📍 **Ubicación**: On-premise  
+- ⚙️ **Tipo**: Máquina virtual  
+- 🌐 **IP asignada**: `10.20.0.30`  
+- 📡 **Subred**: `10.20.0.0/24`  
+- 🔢 **Rango IPs**: `10.20.0.1 – 10.20.0.254`  
+- 🧠 **Rol**: Sitio web informativo de la empresa  
+- 📝 **Observación**: Visible en toda América Latina; alojado en CMS local.
+
+---
+
+### 🟢 Servidor 5: Correo Interno
+- 📛 **Nombre**: SRVMAIL001  
+- 📍 **Ubicación**: On-premise  
+- ⚙️ **Tipo**: Máquina virtual  
+- 🌐 **IP asignada**: `10.30.0.20`  
+- 📡 **Subred**: `10.30.0.0/24`  
+- 🔢 **Rango IPs**: `10.30.0.1 – 10.30.0.254`  
+- 🧠 **Rol**: Servidor de correo interno (saliente)  
+- 📝 **Observación**: Solo puede enviar a dominios internos y externos; no recibe correos externos.
+
+---
+
+### 🟢 Servidor 6: LMS (Sistema de Aprendizaje)
+- 📛 **Nombre**: SRVLMS001  
+- 📍 **Ubicación**: Cloud  
+- ⚙️ **Tipo**: Instancia (PaaS)  
+- 🌐 **IP asignada (simulada)**: `10.50.0.10`  
+- 📡 **Subred**: `10.50.0.0/24`  
+- 🔢 **Rango IPs**: `10.50.0.1 – 10.50.0.254`  
+- 🧠 **Rol**: Plataforma de
+
