@@ -114,5 +114,54 @@ Esta red permite crear subredes internas para diferentes propósitos (LAN, DMZ, 
 - 🌐 **IP asignada (simulada)**: `10.50.0.10`  
 - 📡 **Subred**: `10.50.0.0/24`  
 - 🔢 **Rango IPs**: `10.50.0.1 – 10.50.0.254`  
-- 🧠 **Rol**: Plataforma de
+- 🧠 **Rol**: Plataforma de capacitación en línea  
+- 📝 **Observación**: Empleados acceden a cursos de ciberseguridad, nube y metodologías ágiles.
+
+---
+
+### 🟢 Servidor 7: Base de Datos
+- 📛 **Nombre**: SRVDB001  
+- 📍 **Ubicación**: On-premise  
+- ⚙️ **Tipo**: Máquina virtual  
+- 🌐 **IP asignada**: `10.30.0.30`  
+- 📡 **Subred**: `10.30.0.0/24`  
+- 🔢 **Rango IPs**: `10.30.0.1 – 10.30.0.254`  
+- 🧠 **Rol**: Almacenamiento de datos críticos (tickets, usuarios, logs)  
+- 📝 **Observación**: No está expuesto a Internet; acceso controlado desde red interna.
+
+---
+
+### 🟢 Servidor 8: NOC / Monitoreo
+- 📛 **Nombre**: SRVNOC001  
+- 📍 **Ubicación**: On-premise  
+- ⚙️ **Tipo**: Máquina virtual  
+- 🌐 **IP asignada**: `10.30.0.40`  
+- 📡 **Subred**: `10.30.0.0/24`  
+- 🔢 **Rango IPs**: `10.30.0.1 – 10.30.0.254`  
+- 🧠 **Rol**: Centro de Operaciones de Red  
+- 📝 **Observación**: Monitorea consumo de CPU, RAM, disco y red de todos los servidores.
+
+---
+
+### 🟢 Servidor 9: Servidor de Archivos
+- 📛 **Nombre**: SRVFTP001  
+- 📍 **Ubicación**: On-premise  
+- ⚙️ **Tipo**: Máquina virtual  
+- 🌐 **IP asignada**: `10.30.0.50`  
+- 📡 **Subred**: `10.30.0.0/24`  
+- 🔢 **Rango IPs**: `10.30.0.1 – 10.30.0.254`  
+- 🧠 **Rol**: Servidor de instaladores FTP/SMB  
+- 📝 **Observación**: Soporte técnico accede para instalar software desde este servidor.
+
+---
+
+### 🟢 Servidor 10: DNS / DHCP
+- 📛 **Nombre**: SRVDNS001  
+- 📍 **Ubicación**: On-premise  
+- ⚙️ **Tipo**: Máquina virtual  
+- 🌐 **IP asignada**: `10.30.0.60`  
+- 📡 **Subred**: `10.30.0.0/24`  
+- 🔢 **Rango IPs**: `10.30.0.1 – 10.30.0.254`  
+- 🧠 **Rol**: Servidor de nombres y asignación de IPs  
+- 📝 **Observación**: Asigna IP automáticamente (DHCP) y resuelve nombres de red (DNS).
 
