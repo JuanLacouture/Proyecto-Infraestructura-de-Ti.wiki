@@ -43,16 +43,7 @@ El entregable inicial consiste en:
 
 ## 🌐 Elección de la Red IP – Justificación Técnica
 
-Al diseñar una infraestructura tecnológica para una organización con más de **10.000 empleados**, es fundamental seleccionar un esquema de direccionamiento IP que:
-
-- Permita **gran escalabilidad**
-- Sea **seguro** (no accesible desde Internet directamente)
-- Facilite la **segmentación de la red**
-- Cumpla con los estándares de redes privadas definidos en [RFC 1918](https://datatracker.ietf.org/doc/html/rfc1918)
-
-### 📦 ¿Por qué usamos direcciones IP privadas?
-
-En este proyecto usamos direcciones IP **privadas** porque:
+Al diseñar una infraestructura tecnológica para una organización con más de **10.000 empleados**, es fundamental usar direcciones IP **privadas** porque:
 
 - No consumen espacio del Internet público (IPv4 global)
 - Son ideales para entornos empresariales internos
@@ -60,16 +51,13 @@ En este proyecto usamos direcciones IP **privadas** porque:
 
 La dirección privada elegida proviene del rango:
 
-10.0.0.0/8 → Clase A privada (RFC 1918)
-
+10.0.0.0/8 → Clase A privada
 
 Este rango abarca desde `10.0.0.0` hasta `10.255.255.255` y permite crear **más de 16 millones de IPs únicas**. Es ideal para empresas de gran tamaño como Tacos de Birria Solutions.
 
 ---
 
-## 🧱 Asignación de Subredes – Paso a Paso
-
-### 🎯 Objetivo: dividir la red según las zonas funcionales
+## 🧱 Asignación de Subredes
 
 Para controlar el tráfico, aplicar filtros, políticas de seguridad y distribuir servicios, se dividió la red principal (`10.0.0.0/8`) en varias **subredes**, cada una con una máscara (`CIDR`) diferente, dependiendo de cuántos hosts se necesitan.
 
