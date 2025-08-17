@@ -166,5 +166,20 @@ Esta red permite crear subredes internas para diferentes propósitos (LAN, DMZ, 
 - 🧠 **Rol**: Servidor de resolución de nombres (DNS) y asignación de IPs (DHCP)  
 - 📝 **Observación**: Servidor físico dedicado que brinda servicios de red estables y críticos. Se recomienda mantenerlo encendido permanentemente y protegido en sala de servidores.
 
+## 🧾 Resumen de Servidores
+
+| Nombre del servidor | Expuesto en | Tipo             | Dirección IP | Rol del servidor     | Observaciones                                                                 |
+|---------------------|-------------|------------------|--------------|----------------------|-------------------------------------------------------------------------------|
+| SRVAD001            | On premise  | Máquina virtual  | 10.30.0.10   | Directorio activo    | Gestiona usuarios, contraseñas y aplica GPO.                                 |
+| SRVTCK001           | On premise  | Máquina virtual  | 10.20.0.10   | Sistema de tickets   | Permite a clientes crear y consultar tickets de soporte.                     |
+| SRVIVR001           | On premise  | Máquina virtual  | 10.20.0.20   | IVR                  | Redirecciona llamadas entrantes con menú automatizado.                       |
+| SRVWEB001           | On premise  | Máquina virtual  | 10.20.0.30   | Sitio web CMS        | Muestra información de servicios de la empresa en LATAM.                     |
+| SRVMAIL001          | On premise  | Máquina virtual  | 10.30.0.20   | Correo interno       | Envío de correos dentro y fuera (sin recepción externa).                     |
+| SRVLMS001           | Cloud       | Instancia PaaS   | 10.50.0.10   | LMS                  | Plataforma en la nube para capacitación de empleados.                        |
+| SRVDB001            | On premise  | Máquina virtual  | 10.30.0.30   | Base de datos        | Almacena datos críticos del sistema y usuarios.                              |
+| SRVNOC001           | On premise  | Máquina virtual  | 10.30.0.40   | Monitoreo (NOC)      | Supervisa recursos de servidores (CPU, RAM, red).                            |
+| SRVFTP001           | On premise  | Máquina virtual  | 10.30.0.50   | Servidor de archivos | Distribuye software vía FTP/SMB para soporte técnico.                        |
+| SRVDNS001           | On premise  | Físico           | 10.30.0.60   | DNS/DHCP             | Servidor dedicado para asignar IPs y resolver nombres (DNS) y DHCP dinámico. |
+
 
 
