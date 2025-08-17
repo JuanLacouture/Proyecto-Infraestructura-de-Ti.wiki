@@ -41,25 +41,76 @@ El entregable inicial consiste en:
 
 ---
 
-## 🌐 Elección de la red IP – justificación general
+## 🌐 Elección de la Red IP – Justificación Técnica
 
-Para soportar **>10.000** usuarios y dispositivos con margen de crecimiento y buena segregación, se selecciona red privada **clase A**:
+Al diseñar una infraestructura tecnológica para una organización con más de **10.000 empleados**, es fundamental seleccionar un esquema de direccionamiento IP que:
 
-- **Red base general:** `10.0.0.0/8`
+- Permita **gran escalabilidad**
+- Sea **seguro** (no accesible desde Internet directamente)
+- Facilite la **segmentación de la red**
+- Cumpla con los estándares de redes privadas definidos en [RFC 1918](https://datatracker.ietf.org/doc/html/rfc1918)
 
-Desde ella se derivan subredes por zona (LAN, DMZ, servidores internos, administración y nube), equilibrando **capacidad**, **seguridad** y **operabilidad**.
+### 📦 ¿Por qué usamos direcciones IP privadas?
+
+En este proyecto usamos direcciones IP **privadas** porque:
+
+- No consumen espacio del Internet público (IPv4 global)
+- Son ideales para entornos empresariales internos
+- Solo pueden accederse desde dentro de la red o mediante túneles/VPNs
+
+La dirección privada elegida proviene del rango:
+
+10.0.0.0/8 → Clase A privada (RFC 1918)
+
+
+Este rango abarca desde `10.0.0.0` hasta `10.255.255.255` y permite crear **más de 16 millones de IPs únicas**. Es ideal para empresas de gran tamaño como Tacos de Birria Solutions.
+
+---
+
+## 🧱 Asignación de Subredes – Paso a Paso
+
+### 🎯 Objetivo: dividir la red según las zonas funcionales
+
+Para controlar el tráfico, aplicar filtros, políticas de seguridad y distribuir servicios, se dividió la red principal (`10.0.0.0/8`) en varias **subredes**, cada una con una máscara (`CIDR`) diferente, dependiendo de cuántos hosts se necesitan.
+
+#### 1. **Zona LAN para empleados**:
+- Se necesita una subred amplia, ya que podrían conectarse computadoras, impresoras, teléfonos IP, IoT, etc.
+- Se eligió `/16` → esto permite **65,534 hosts únicos**
+- **Subred resultante**: `10.10.0.0/16`
+
+#### 2. **Zona DMZ (servidores públicos expuestos)**:
+- Solo unos pocos servidores estarán visibles desde Internet (web, IVR, tickets).
+- Se eligió `/24` → suficiente para **254 hosts**
+- **Subred resultante**: `10.20.0.0/24`
+
+#### 3. **Zona de servidores internos (backend)**:
+- Aquí estarán Active Directory, correo, base de datos, monitoreo, etc.
+- Se espera menos de 100 servidores, pero con espacio para crecer.
+- Se eligió `/24` → 254 hosts
+- **Subred resultante**: `10.30.0.0/24`
+
+#### 4. **Zona de administración**:
+- Para conexiones remotas seguras de los administradores (SSH o RDP)
+- Solo se requieren pocos hosts, por lo que usamos una subred muy pequeña
+- Se eligió `/28` → solo **14 hosts útiles**
+- **Subred resultante**: `10.40.0.0/28`
+
+#### 5. **Zona de nube (referencial para el LMS)**:
+- Aunque el LMS está en la nube, se le asigna una IP privada simulada para mantener la documentación coherente
+- Se eligió `/24` también
+- **Subred resultante**: `10.50.0.0/24`
 
 ---
 
 ## 🖧 Subredes asignadas
 
-| Zona                    | Subred CIDR     | Máscara             | Rango de IPs                 | Hosts disp. | Uso principal                            |
-|-------------------------|-----------------|---------------------|------------------------------|-------------|------------------------------------------|
-| LAN empleados           | `10.10.0.0/16`  | `255.255.0.0`       | `10.10.0.1 – 10.10.255.254`  | 65.534      | PCs, impresoras, teléfonos IP, etc.      |
-| Zona DMZ (expuestos)    | `10.20.0.0/24`  | `255.255.255.0`     | `10.20.0.1 – 10.20.0.254`    | 254         | Web, IVR, Tickets                        |
-| Servidores internos     | `10.30.0.0/24`  | `255.255.255.0`     | `10.30.0.1 – 10.30.0.254`    | 254         | AD, correo, BD, monitoreo                |
-| Zona de administración  | `10.40.0.0/28`  | `255.255.255.240`   | `10.40.0.1 – 10.40.0.14`     | 14          | Solo administradores (RDP/SSH)           |
-| Nube (ref. LMS)         | `10.50.0.0/24`  | `255.255.255.0`     | `10.50.0.1 – 10.50.0.254`    | 254         | LMS (IP privada de referencia)           |
+| Zona                    | Subred CIDR     | Rango de IPs                 | Hosts disponibles | Uso principal                            |
+|-------------------------|-----------------|------------------------------|-------------------|------------------------------------------|
+| LAN empleados           | `10.10.0.0/16`  | `10.10.0.1 – 10.10.255.254`  | 65,534            | PCs, impresoras, teléfonos IP, etc.      |
+| Zona DMZ (expuestos)    | `10.20.0.0/24`  | `10.20.0.1 – 10.20.0.254`    | 254               | Web, IVR, Tickets                        |
+| Servidores internos     | `10.30.0.0/24`  | `10.30.0.1 – 10.30.0.254`    | 254               | AD, correo, DB, monitoreo                |
+| Zona de administración  | `10.40.0.0/28`  | `10.40.0.1 – 10.40.0.14`     | 14                | Solo administradores (RDP / SSH)         |
+| Nube (referencia LMS)   | `10.50.0.0/24`  | `10.50.0.1 – 10.50.0.254`    | 254               | LMS (simulado en nube con IP privada)    |
 
 > **Notas de diseño**
 > - `/16` en LAN asegura capacidad para 10k+ dispositivos y crecimiento.  
