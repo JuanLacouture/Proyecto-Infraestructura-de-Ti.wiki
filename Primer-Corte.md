@@ -41,7 +41,7 @@ El entregable inicial consiste en:
 
 ---
 
-## 🌐 Elección de la Red IP – Justificación Técnica
+## Elección de la Red IP – Justificación Técnica
 
 Al diseñar una infraestructura tecnológica para una organización con más de **10.000 empleados**, es fundamental usar direcciones IP **privadas** porque:
 
@@ -57,7 +57,7 @@ Este rango abarca desde `10.0.0.0` hasta `10.255.255.255` y permite crear **más
 
 ---
 
-## 🧱 Asignación de Subredes
+## Asignación de Subredes
 
 Para controlar el tráfico, aplicar filtros, políticas de seguridad y distribuir servicios, se dividió la red principal (`10.0.0.0/8`) en varias **subredes**, cada una con una máscara (`CIDR`) diferente, dependiendo de cuántos hosts se necesitan.
 
@@ -107,9 +107,9 @@ Para controlar el tráfico, aplicar filtros, políticas de seguridad y distribui
 
 ---
 
-## 🧾 Tabla de servidores con direccionamiento completo
+## Tabla de servidores con direccionamiento completo
 
-### 🟢 Servidor 1: Active Directory
+### Servidor 1: Active Directory
 - **Nombre:** SRVAD001  
 - **Ubicación:** On-premise  
 - **Tipo:** Máquina virtual  
@@ -121,7 +121,7 @@ Para controlar el tráfico, aplicar filtros, políticas de seguridad y distribui
 
 ---
 
-### 🟢 Servidor 2: Sistema de Tickets
+### Servidor 2: Sistema de Tickets
 - **Nombre:** SRVTCK001  
 - **Ubicación:** On-premise  
 - **Tipo:** Máquina virtual  
@@ -133,7 +133,7 @@ Para controlar el tráfico, aplicar filtros, políticas de seguridad y distribui
 
 ---
 
-### 🟢 Servidor 3: IVR (Respuesta de Voz)
+### Servidor 3: IVR (Respuesta de Voz)
 - **Nombre:** SRVIVR001  
 - **Ubicación:** On-premise  
 - **Tipo:** Máquina virtual  
@@ -145,7 +145,7 @@ Para controlar el tráfico, aplicar filtros, políticas de seguridad y distribui
 
 ---
 
-### 🟢 Servidor 4: Sitio Web (CMS)
+### Servidor 4: Sitio Web (CMS)
 - **Nombre:** SRVWEB001  
 - **Ubicación:** On-premise  
 - **Tipo:** Máquina virtual  
@@ -157,7 +157,7 @@ Para controlar el tráfico, aplicar filtros, políticas de seguridad y distribui
 
 ---
 
-### 🟢 Servidor 5: Correo Interno
+### Servidor 5: Correo Interno
 - **Nombre:** SRVMAIL001  
 - **Ubicación:** On-premise  
 - **Tipo:** Máquina virtual  
@@ -169,7 +169,7 @@ Para controlar el tráfico, aplicar filtros, políticas de seguridad y distribui
 
 ---
 
-### 🟢 Servidor 6: LMS (Sistema de Aprendizaje)
+### Servidor 6: LMS (Sistema de Aprendizaje)
 - **Nombre:** SRVLMS001  
 - **Ubicación:** Cloud  
 - **Tipo:** Instancia (PaaS)  
@@ -181,7 +181,7 @@ Para controlar el tráfico, aplicar filtros, políticas de seguridad y distribui
 
 ---
 
-### 🟢 Servidor 7: Base de Datos
+### Servidor 7: Base de Datos
 - **Nombre:** SRVDB001  
 - **Ubicación:** On-premise  
 - **Tipo:** Máquina virtual  
@@ -193,7 +193,7 @@ Para controlar el tráfico, aplicar filtros, políticas de seguridad y distribui
 
 ---
 
-### 🟢 Servidor 8: NOC / Monitoreo
+### Servidor 8: NOC / Monitoreo
 - **Nombre:** SRVNOC001  
 - **Ubicación:** On-premise  
 - **Tipo:** Máquina virtual  
@@ -205,7 +205,7 @@ Para controlar el tráfico, aplicar filtros, políticas de seguridad y distribui
 
 ---
 
-### 🟢 Servidor 9: Servidor de Archivos
+### Servidor 9: Servidor de Archivos
 - **Nombre:** SRVFTP001  
 - **Ubicación:** On-premise  
 - **Tipo:** Máquina virtual  
@@ -217,7 +217,7 @@ Para controlar el tráfico, aplicar filtros, políticas de seguridad y distribui
 
 ---
 
-### 🟢 Servidor 10: DNS / DHCP (servidor dedicado)
+### Servidor 10: DNS / DHCP (servidor dedicado)
 - **Nombre:** SRVDNS001  
 - **Ubicación:** On-premise  
 - **Tipo:** **Físico dedicado**  
@@ -229,7 +229,7 @@ Para controlar el tráfico, aplicar filtros, políticas de seguridad y distribui
 
 ---
 
-## 🧾 Resumen de servidores
+## Resumen de servidores
 
 | Nombre del servidor | Expuesto en | Tipo             | Dirección IP | Rol del servidor     | Observaciones                                                                 |
 |---------------------|-------------|------------------|--------------|----------------------|-------------------------------------------------------------------------------|
