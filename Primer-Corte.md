@@ -90,7 +90,7 @@ Para controlar el tráfico, aplicar filtros, políticas de seguridad y distribui
 
 ---
 
-## 🖧 Subredes asignadas
+## Subredes asignadas
 
 | Zona                    | Subred CIDR     | Rango de IPs                 | Hosts disponibles | Uso principal                            |
 |-------------------------|-----------------|------------------------------|-------------------|------------------------------------------|
