@@ -308,7 +308,7 @@ https://www.canva.com/design/DAGwd0-MRgw/Ck7o3zpEX_h7Hy5aA9IINQ/edit?utm_content
 
 * Calculadora de subred IP para IPv4. (n.d.). Site24x7.com. Retrieved August 12, 2025. https://www.site24x7.com/es/tools/ipv4-subredes-calculadora.html 
 * “Tivoli Network Manager IP Edition,” Ibm.com, 21-Jan-2025. [Online]. Available: https://www.ibm.com/docs/es/networkmanager/4.2.0?topic=translation-private-address-ranges. [Accessed: 19-Aug-2025].
-* 
+* “Basic firewall configuration in Cisco packet tracer,” GeeksforGeeks, 28-Jun-2022. [Online]. Available: https://www.geeksforgeeks.org/computer-networks/basic-firewall-configuration-in-cisco-packet-tracer/. [Accessed: 19-Aug-2025].
 --
 
 ## Comentarios extras
