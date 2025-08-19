@@ -302,3 +302,15 @@ La topología propuesta organiza la red en segmentos separados para garantizar s
 ## Presentacion
 https://www.canva.com/design/DAGwd0-MRgw/Ck7o3zpEX_h7Hy5aA9IINQ/edit?utm_content=DAGwd0-MRgw&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton
 
+--
+
+## Referencias
+
+
+--
+
+## Comentarios extras
+
+Todos los integrantes del grupo participaron de forma equitativa, asumiendo responsabilidades en diseño de red, configuración de servidores, documentación y validación. Gracias al trabajo colaborativo y a una comunicación constante, se logró un avance sólido del proyecto y entregables de alta calidad para este primer corte.
+
+
