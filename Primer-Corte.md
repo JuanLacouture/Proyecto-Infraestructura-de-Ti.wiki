@@ -106,6 +106,13 @@ Para controlar el tráfico, aplicar filtros, políticas de seguridad y distribui
 > - `/28` administración minimiza superficie y reduce riesgos.
 
 ---
+## Topología de red
+
+Tomando en cuenta las zonas y subredes definidas previamente, decidimos modelar en Cisco Packet Tracer.
+
+<img width="1378" height="695" alt="image" src="https://github.com/user-attachments/assets/54c202c9-4eac-4424-bba4-6058cdf9a000" />
+
+La topología propuesta organiza la red en segmentos separados para garantizar seguridad y disponibilidad en la organización. El router WAN conecta todas las zonas internas con el firewall perimetral, el cual aplica políticas para negar o aceptar trafico de Internet, protegiendo los servidores de la DMZ (web, tickets e IVR) y los servicios críticos de la LAN de empleados, que cuenta con un direccionamiento amplio para más de 10.000 dispositivos. Tambien, los servidores internos (AD, correo, base de datos, monitoreo, archivos y DNS/DHCP) están aislados en una subred dedicada, mientras que la zona de administración segura limita a muy pocos hosts el acceso RDP/SSH para tareas de gestión, reduciendo la superficie de ataque.
 
 ## Tabla de servidores con direccionamiento completo
 
