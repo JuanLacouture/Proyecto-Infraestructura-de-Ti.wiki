@@ -50,8 +50,8 @@ La infraestructura se construyó siguiendo las guías de AWS Well-Architected Fr
 | **SRVWEB001** | Web corporativo | `10.20.0.30` |
 | **SRVTCK001** | Tickets | `10.20.0.120` |
 | **SRVIVR001** | IVR / Asterisk | `10.20.0.36` |
-| **SRVDB001** | Base de Datos | `172.31.68.148` |
-| **SRVNOC001** | NOC / Monitoreo | `172.31.68.38` |
+| **SRVDB001** | Base de Datos | `10.30.0.60` |
+| **SRVNOC001** | NOC / Monitoreo | `10.30.0.60` |
 | **SRVAD001** | AD + DNS + DHCP | `10.30.0.10` |
 | **SRVMAIL001** | Correo interno | `10.30.0.52` |
 | **SRVFTP001** | Almacenamiento interno | `10.30.0.54` |
