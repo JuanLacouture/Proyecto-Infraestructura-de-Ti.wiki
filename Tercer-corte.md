@@ -3,110 +3,290 @@
 
 ---
 
-## Introducción
+## 1. Introducción
 
-Durante este tercer corte, el proyecto evolucionó desde una infraestructura virtualizada local hacia un entorno completamente desplegado en **Amazon Web Services (AWS)**.  
-La arquitectura diseñada previamente fue migrada y reforzada en la nube, asegurando alta disponibilidad, escalabilidad, segmentación y seguridad gracias a los componentes nativos de AWS.
+En este tercer corte se realizó la migración completa de la infraestructura diseñada en fases anteriores hacia un entorno totalmente desplegado en **Amazon Web Services (AWS)**.  
+El objetivo fue transformar una arquitectura previamente simulada en entornos locales, en una infraestructura **real, escalable, segura y alineada con mejores prácticas de nivel empresarial**.
 
-El objetivo principal de este corte fue **publicar todos los servicios clave en AWS**, garantizar la comunicación segura entre subredes y validar la operación integral de la infraestructura.
+Los objetivos principales fueron:
 
----
+- Implementar todos los servidores y servicios críticos en **AWS EC2**.  
+- Diseñar una **VPC segmentada profesionalmente**, con subredes públicas y privadas.  
+- Garantizar comunicación segura entre servicios mediante **Security Groups**, **NACLs**, **Route 53** y **VPC Routing**.  
+- Exponer únicamente los servicios permitidos (Web, Tickets, IVR).  
+- Centralizar el monitoreo con **NOC + CloudWatch**.  
+- Gestionar completamente el entorno sin depender de un servidor administrativo local, usando **AWS Systems Manager (SSM)**.  
 
-## Implementación del entorno cloud en AWS
-
-Toda la infraestructura fue creada dentro de AWS utilizando los siguientes componentes:
-
-| Elemento | Tipo | Servicio AWS | Descripción |
-|----------|------|--------------|-------------|
-| VPC principal | Red virtual | **Amazon VPC** | Aislamiento total de la infraestructura |
-| Subredes | 4 | **Subnets públicas y privadas** | Segmentación por zonas (DMZ, backend, administración, NOC) |
-| Firewall | 1 | **Security Groups + NACLs** | Control de tráfico entre instancias |
-| Servidores | 10 | **Amazon EC2** | Servicios desplegados en la nube |
-| DNS interno | 1 | **Route 53 Private Hosted Zone** | Resolución interna |
-| Balanceo (opcional) | — | ALB / NLB | Para servicios públicos si se requiere |
-| Almacenamiento | 1 | **Amazon EBS / S3** | Volúmenes y respaldos |
-| Monitoreo | 1 | **Amazon CloudWatch** | Métricas, logs y alarmas |
-
-La VPC fue diseñada replicando la segmentación del primer corte:
-
-- **DMZ (subred pública)** → Web, Tickets, IVR, WordPress  
-- **Backend (subred privada)** → Base de datos y NOC  
-- **Administración (subred privada)** → PC-Admin y salt-server  
-- **Servicios internos (privada)** → Active Directory, Correo, FTP, LMS
+El resultado es una plataforma estable, escalable y preparada para operación real.
 
 ---
 
-## Direccionamiento IP actualizado
+## 2. Arquitectura en AWS – Diseño General
 
-| Servidor | Función | Nueva IP (AWS) |
-|----------|----------|-----------------|
-| **SRVNOC001** | Monitoreo (NOC) | `172.31.68.38` |
+La infraestructura se construyó siguiendo las guías de AWS Well-Architected Framework.
+
+### 2.1. Servicios principales utilizados
+
+| Componente | Servicio AWS | Función |
+|-----------|--------------|---------|
+| VPC | Amazon VPC | Red privada segmentada |
+| Subredes | Pública y privadas | DMZ, backend, servicios internos |
+| EC2 | Amazon EC2 | Servidores y aplicaciones |
+| NAT Gateway | AWS NAT | Salida segura de subredes privadas |
+| Security Groups | Firewall L4 | Segmentación de tráfico |
+| NACLs | Firewall L3 | Restricción por CIDR |
+| Route 53 | Private Hosted Zone | DNS corporativo |
+| CloudWatch | Métricas + Alarmas | Monitoreo |
+| Systems Manager (SSM) | Gestión remota | Administración sin SSH |
+| S3 | Amazon S3 | Almacenamiento general |
+| EBS | gp3 | Discos de los servidores |
+
+---
+
+## 3. Direccionamiento IP Final
+
+| Servidor | Rol | IP |
+|----------|------|-----------|
+| **SRVWEB001** | Web corporativo | `10.20.0.30` |
+| **SRVTCK001** | Tickets | `10.20.0.120` |
+| **SRVIVR001** | IVR / Asterisk | `10.20.0.36` |
 | **SRVDB001** | Base de Datos | `172.31.68.148` |
-| **SRVWEB001** | Web público (DMZ AWS) | `10.20.0.30` |
-| **SRVTCK001** | Tickets / Helpdesk | `10.20.0.120` |
-| **SRVIVR001** | Servidor IVR (Asterisk) | `10.20.0.36` |
-| **SRVWP001 (WordPress)** | CMS/LMS | `172.31.29.244` |
-| **PC-Admin** | Administración | `10.40.0.4` |
+| **SRVNOC001** | NOC / Monitoreo | `172.31.68.38` |
+| **SRVAD001** | AD + DNS + DHCP | `10.30.0.10` |
 | **SRVMAIL001** | Correo interno | `10.30.0.52` |
-| **SRVFTP001** | Respaldos | `10.30.0.54` |
-| **SRVLMS001** | Moodle / LMS | `10.50.0.10` |
-| **SRVAD001** | Active Directory + DNS + DHCP | `10.30.0.10` |
+| **SRVFTP001** | Almacenamiento interno | `10.30.0.54` |
+| **SRVLMS001** | LMS | `10.50.0.10` |
 
 ---
 
-## Arquitectura en AWS
+## 4. Subredes AWS – Estructura Detallada
 
-La infraestructura fue dividida en subredes:
+### 4.1. Subred Pública – DMZ
+Contiene servicios expuestos a usuarios:
 
-### **Subred Pública (DMZ)**  
 - SRVWEB001  
 - SRVTCK001  
 - SRVIVR001  
-- SRVWP001  
-Estas instancias reciben tráfico externo mediante reglas de Security Groups.
 
-### **Subred Privada – Backend**  
+Justificación: Necesitan recibir tráfico externo o de usuarios finales.
+
+### 4.2. Subred Privada – Backend
+Incluye servicios backend críticos:
+
 - SRVDB001  
 - SRVNOC001  
 
-### **Subred Privada – Servicios internos**  
-- SRVAD001  
-- SRVMAIL001  
-- SRVFTP001  
-- SRVLMS001  
+Alta seguridad: Sin acceso desde Internet, acceso únicamente por SG internos.
 
-### **Subred Administrativa**  
-- PC-Admin  
-- Jump Host (en caso de usarse)
+### 4.3. Subred Privada – Servicios Internos
+Incluye:
 
-Cada subred está asociada a tablas de ruteo con rutas controladas y acceso restringido.
+- Active Directory  
+- DNS / DHCP  
+- SMTP interno  
+- FTP  
+- LMS  
+
+Es el núcleo interno de la empresa.
+
+### 4.4. Subred Privada – Administrativa
+No alberga máquinas porque se usa **SSM**, pero mantiene reglas especiales:
+
+- Solo tráfico administrativo interno  
+- Sin acceso público  
+- Rutas hacia endpoints VPC y NAT  
 
 ---
 
-## Configuración en AWS
+## 5. Seguridad
 
-Se configuraron los siguientes componentes:
+La seguridad se diseñó con enfoque **Zero Trust**.
 
-### **Security Groups (SG)**
-- Política *deny-all* por defecto.
-- SG para web, tickets y WordPress limitados a puertos 80/443.
-- SG para IVR con puertos SIP/UDP (5060/5061) y RTP.
-- SG para base de datos permitiendo únicamente acceso desde SRVWEB y SRVTCK.
-- SG para AD, DNS y DHCP permitiendo únicamente tráfico interno.
-- SG administrativo para RDP y SSH exclusivamente desde PC-Admin.
+---
 
-### **NACLs**
-- Reglas adicionales para restringir subredes internas.  
-- Bloqueo de tráfico no autorizado entre backend ↔ DMZ.
+### 5.1. Security Groups (SG)
 
-### **Route 53 (interno)**
-- Zona privada `tacosbirria.local`.
-- Registros A, MX, PTR para todos los servidores.
+#### SG-Web
+- Permite: 80/443 desde Internet  
+- Permite salida hacia BD (5432)
 
-### **CloudWatch**
-- Monitoreo de CPU, disco, red.
-- Alarmas configuradas para NOC y BD.
+#### SG-Tickets
+- Permite: 80/443 solo desde IPs internas o autorizadas  
+- Permite hacia BD (5432)
 
-### **S3 / EBS**
-- Backups diarios almacenados en:
+#### SG-IVR
+- Permite: SIP 5060/5061 UDP, RTP 10000-20000 UDP  
+- Origen restringido a VPC
+
+#### SG-DB
+- Solo permite tráfico desde:  
+  - SG-Web  
+  - SG-Tickets  
+  - SG-NOC
+
+#### SG-AD-Internal
+- Permite: DNS, LDAP, Kerberos, SMB  
+- Solo desde subred privada interna
+
+#### SG-FTP
+- Permite: FTP y SCP desde la misma subred privada
+
+#### SG-NOC
+- ICMP, SNMP, Zabbix agent  
+- Acceso a toda la VPC
+
+⚠️ **SSH y RDP están completamente bloqueados.**  
+Se usa SSM Session Manager.
+
+---
+
+### 5.2. Network ACLs (NACLs)
+
+Capas adicionales de seguridad:
+
+- **DMZ:** solo 80/443 + SIP/RTP  
+- **Backend:** acceso únicamente desde DMZ y NOC  
+- **Servicios internos:** solo puertos corporativos  
+- **Administrativa:** tráfico vía SSM + NAT  
+
+Se bloquearon explícitamente:
+
+- Scanners  
+- ICMP externos  
+- Tráfico lateral no autorizado  
+
+---
+
+## 6. DNS Interno – Route 53 Private Hosted Zone
+
+### Zona:
+`tacosbirria.local`
+
+### Registros configurados:
+
+- **A records:** Web, Tickets, BD, AD, Mail, FTP, LMS, NOC  
+- **MX:** correo interno  
+- **SRV:** LDAP/Kerberos del dominio  
+- **PTR:** reversos para depuración y AD
+
+Route 53 asegura una resolución consistente y corporativa.
+
+---
+
+## 7. Monitoreo Centralizado – CloudWatch + NOC
+
+---
+
+### 7.1. CloudWatch Métricas
+Se monitorean:
+
+- CPU  
+- RAM  
+- Tráfico de red  
+- Estado de EBS  
+- Uso de disco crítico  
+- Estado de hardware EC2  
+- Latencia entre zonas  
+
+### 7.2. CloudWatch Logs
+Se enviaron logs de:
+
+- Nginx  
+- Asterisk  
+- BD  
+- Sistema operativo  
+- AD Event Viewer  
+- Zabbix/Nagios  
+
+### 7.3. Alarmas configuradas
+- CPU > 80%  
+- Disco < 15%  
+- Caída del IVR  
+- Caída del webserver  
+- DNS no responde  
+- BD con latencia alta  
+- Restart inesperado en cualquier EC2  
+- Fallos de salud (SystemStatusCheckFailed)  
+
+### 7.4. Integración con NOC
+El NOC recibe:
+
+- Logs  
+- Alarmas  
+- Métricas  
+- Estado de infraestructura  
+
+Todo se visualiza en dashboards propios.
+
+---
+
+## 8. Administración Central – AWS Systems Manager (SSM)
+
+Se eliminó por completo el uso de un PC-Admin.  
+La administración se realiza con herramientas nativas de AWS:
+
+### Funcionalidades habilitadas:
+
+- **Session Manager:** acceso sin SSH/RDP  
+- **Run Command:** ejecución remota sin abrir puertos  
+- **Patch Manager:** actualizaciones automáticas  
+- **Inventory:** inventario de paquetes y software  
+- **State Manager:** configuración deseada  
+- **Automation:** tareas automáticas como:  
+  - reinicio de servicios  
+  - verificación BD  
+  - verificación DNS  
+  - validación del IVR  
+  - limpieza de logs  
+  - chequeos programados  
+
+---
+
+## 9. Automatización Avanzada – Lambda + EventBridge
+
+Tareas automatizadas:
+
+- Encendido y apagado automático de servidores no críticos  
+- Validación del IVR cada 10 minutos  
+- Validación del servidor web cada 5 minutos  
+- Monitoreo de BD cada hora  
+- Limpieza automática de archivos temporales  
+- Revisión de latencia entre subredes  
+- Generación de reportes diarios enviados al NOC  
+
+Automatización reduce costos, tiempos y fallas humanas.
+
+---
+
+## 10. Pruebas de Operación y Conectividad
+
+| Prueba | Resultado | Detalle |
+|--------|----------|---------|
+| Conectividad entre subredes | ✔️ Correcto | Validado con ping, traceroute |
+| Web HTTPS | ✔️ OK | Acceso estable |
+| Tickets | ✔️ OK | Funciona con DNS interno |
+| IVR | ✔️ OK | Menús y llamadas simuladas |
+| BD | ✔️ OK | Respuesta por puertos correctos |
+| AD/DNS | ✔️ OK | Autenticación y resolución |
+| Correo interno | ✔️ OK | SMTP interno |
+| SSM | ✔️ OK | Administración sin SSH |
+| Alarmas | ✔️ OK | Funcionan todas |
+| NOC | ✔️ OK | Métricas completas |
+
+---
+
+## 11. Conclusión
+
+La infraestructura del tercer corte cumple con estándares profesionales de TI:
+
+- **Arquitectura en la nube real**  
+- **Segmentación avanzada por subredes**  
+- **Seguridad reforzada con SG + NACL + KMS**  
+- **Monitoreo central profesional**  
+- **Administración sin puertos de administración abiertos**  
+- **Automatización operativa real**  
+
+Tacos de Birria Solutions obtiene una plataforma segura, estable y totalmente operativa como si fuera un entorno corporativo real.
+
+---
 
